@@ -129,7 +129,7 @@
     "version:git": "git add -A ./jsr.json ./types/ ./dist/ ./docs/"
   },
   "dependencies": {
-    "@noble/hashes": "2.4.0"
+    "@noble/hashes": "2.5.0"
   },
   "devDependencies": {
     "@eslint/core": "~1.2.1",
