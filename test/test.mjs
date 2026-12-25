@@ -1629,6 +1629,26 @@ describe("URI", () => {
     );
   });
 
+  it("parse - line terminators in parameters", () => {
+    const secret = "IOH24TOV7CQJK4T3PYDET2UBQCDPPDZV";
+    const totpUri = `otpauth://totp/OTPAuth?secret=${secret}`;
+    const hotpUri = `otpauth://hotp/OTPAuth?secret=${secret}`;
+
+    assertThrows(() => OTPAuth.URI.parse(`${totpUri}\nINVALID`), TypeError);
+    assertThrows(() => OTPAuth.URI.parse(`${totpUri}\rINVALID`), TypeError);
+    assertThrows(() => OTPAuth.URI.parse(`${totpUri}\u2028INVALID`), TypeError);
+    assertThrows(() => OTPAuth.URI.parse(`${totpUri}\u2029INVALID`), TypeError);
+    assertThrows(() => OTPAuth.URI.parse(`${totpUri}&algorithm=SHA1\nMD5`), TypeError);
+    assertThrows(() => OTPAuth.URI.parse(`${totpUri}&digits=6\n999`), TypeError);
+    assertThrows(() => OTPAuth.URI.parse(`${totpUri}&period=30\n-1`), TypeError);
+    assertThrows(() => OTPAuth.URI.parse(`${hotpUri}&counter=0\n999`), TypeError);
+    assertThrows(() => OTPAuth.URI.parse(`${totpUri}&extra=ok\n%ZZ`), URIError);
+    assertEquals(
+      OTPAuth.URI.parse(`otpauth://totp/Alice?issuer=ACME\nCorp&secret=${secret}`),
+      new OTPAuth.TOTP({ issuer: "ACME\nCorp", issuerInLabel: false, label: "Alice", secret }),
+    );
+  });
+
   cases.forEach((input, index) => {
     it(`stringify[${index}] - HOTP`, () => {
       const hotp = new OTPAuth.HOTP({
