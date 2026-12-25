@@ -81,7 +81,7 @@ class URI {
     const uriLabel = uriGroups[2].split(/(?::|%3A) *(.+)/i, 2).map(decodeURIComponent);
     /** @type {Object.<string, string>} */
     const uriParams = uriGroups[3].split("&").reduce((acc, cur) => {
-      const pairArr = cur.split(/=(.*)/, 2).map(decodeURIComponent);
+      const pairArr = cur.split(/=(.*)/s, 2).map(decodeURIComponent);
       const pairKey = pairArr[0].toLowerCase();
       const pairVal = pairArr[1];
       /** @type {Object.<string, string>} */
