@@ -29,7 +29,7 @@ jobs:
         with:
           persist-credentials: false
       - name: "Use Node.js lts/*"
-        uses: "actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1"
+        uses: "actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce"
         with:
           node-version: "lts/*"
           cache: "npm"
@@ -54,7 +54,7 @@ jobs:
           retention-days: 1
       - name: "Upload docs artifact"
         if: "runner.os == 'Linux' && startsWith(github.ref, 'refs/tags/v')"
-        uses: "actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9"
+        uses: "actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf"
         with:
           path: "./docs/"
           retention-days: 1
@@ -84,7 +84,7 @@ jobs:
           name: "dist"
           path: "./dist/"
       - name: "Use Node.js ${{ matrix.node_version }}"
-        uses: "actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1"
+        uses: "actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce"
         with:
           node-version: "${{ matrix.node_version }}"
           cache: "npm"
@@ -184,7 +184,7 @@ jobs:
           name: "dist"
           path: "./dist/"
       - name: "Use Node.js lts/*"
-        uses: "actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1"
+        uses: "actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce"
         with:
           node-version: "lts/*"
           cache: "npm"
@@ -222,7 +222,7 @@ jobs:
         with:
           quickjs-version: "${{ matrix.quickjs_version }}"
       - name: "Use Node.js lts/*"
-        uses: "actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1"
+        uses: "actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce"
         with:
           node-version: "lts/*"
           cache: "npm"
@@ -253,7 +253,7 @@ jobs:
           name: "dist"
           path: "./dist/"
       - name: "Use Node.js lts/*"
-        uses: "actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1"
+        uses: "actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce"
         with:
           node-version: "lts/*"
           registry-url: "https://registry.npmjs.org"
@@ -286,7 +286,7 @@ jobs:
           name: "dist"
           path: "./dist/"
       - name: "Use Node.js lts/*"
-        uses: "actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1"
+        uses: "actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce"
         with:
           node-version: "lts/*"
       - name: "Install dependencies"
